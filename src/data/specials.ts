@@ -134,4 +134,68 @@ export const specials: Special[] = [
     treatmentSlugs: [],
     href: '/contact/',
   },
+
+  // --- DECEMBER 2026 ---
+  {
+    id: 'dec-gift-voucher',
+    title: 'Holiday Gift Voucher',
+    description:
+      'Give the gift of glowing skin this holiday season. A gift voucher lets your favorite person choose the treatment they love and enjoy a personalized experience. Purchase a $350 gift voucher and receive a $50 bonus toward your next treatment.',
+    offer: '$50 bonus with every $350 voucher',
+    month: 'December 2026',
+    expires: '2026-12-31',
+    category: 'Gift Cards',
+    treatmentSlugs: [],
+    href: '/contact/',
+  },
+  {
+    id: 'dec-skincare-50-off',
+    title: 'Skincare Stock Up',
+    description:
+      'Restock your routine or build a holiday gift set. Purchase any 2 skincare products at regular price and enjoy 50% off an additional skincare product of equal or lesser value.',
+    offer: 'Buy 2, get a 3rd 50% off',
+    month: 'December 2026',
+    expires: '2026-12-31',
+    category: 'Retail',
+    treatmentSlugs: ['professional-skincare'],
+    href: '/treatments/professional-skincare/',
+  },
+  {
+    id: 'dec-microneedling',
+    title: 'Microneedling SkinPen® Offer',
+    description:
+      'Microneedling improves skin texture, softens fine lines and wrinkles, minimizes the appearance of acne scars and pores, and promotes firmer, smoother looking skin. Buy 2 microneedling sessions, get the 3rd free, and enjoy 3 sessions for the price of 2. That\'s a $500 treatment, on us.',
+    offer: 'Buy 2 Get 1 Free, a $500 value',
+    month: 'December 2026',
+    expires: '2026-12-31',
+    category: 'Packages',
+    treatmentSlugs: ['skinpen-microneedling'],
+    originalPrice: '$1,500',
+    salePrice: '$1,000',
+    href: '/treatments/skinpen-microneedling/',
+  },
+  {
+    id: 'dec-diamondglow-dermaplaning',
+    title: 'DiamondGlow® + Dermaplaning',
+    description:
+      'DiamondGlow exfoliates, extracts, and infuses custom serums in one visit for smoother, brighter, more hydrated skin. Purchase 2 Essential DiamondGlow treatments and receive a free dermaplaning add on to remove dead skin and peach fuzz for an even smoother finish.',
+    offer: 'Free dermaplaning add on with 2 Essential DiamondGlow',
+    month: 'December 2026',
+    expires: '2026-12-31',
+    category: 'Packages',
+    treatmentSlugs: ['diamondglow-facial', 'dermaplaning'],
+    href: '/treatments/diamondglow-facial/',
+  },
+  {
+    id: 'dec-holiday-gift-duo',
+    title: 'Holiday Gift Duo',
+    description:
+      'Spend $1,000 or more during any visit in December and receive our exclusive Holiday Gift Duo, a $275 value, as our thank you for the season.',
+    offer: 'Free Holiday Gift Duo ($275 value) with $1,000+ visit',
+    month: 'December 2026',
+    expires: '2026-12-31',
+    category: 'Holiday',
+    treatmentSlugs: [],
+    href: '/contact/',
+  },
 ];
