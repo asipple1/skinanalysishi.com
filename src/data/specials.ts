@@ -12,6 +12,34 @@ export interface Special {
   href: string;
 }
 
+/**
+ * Month-wide summary used for the sitewide announcement bar and the
+ * specials page meta description. The active one (latest unexpired)
+ * wins; if none is active, the bar falls back to the first active special.
+ */
+export interface MonthlyAnnouncement {
+  id: string;
+  headline: string;
+  teaser: string;
+  metaDescription: string;
+  expires: string; // ISO date YYYY-MM-DD
+}
+
+export const monthlyAnnouncements: MonthlyAnnouncement[] = [
+  {
+    id: 'dec-2026-holiday-glow',
+    headline: 'The Holiday Glow Event',
+    teaser: 'Free microneedling, bonus gift cards & more',
+    metaDescription:
+      'Holiday specials in Ewa Beach: a free microneedling session, $50 bonus gift vouchers, 50% off skincare, free dermaplaning and a free gift duo. Ends Dec 31.',
+    expires: '2026-12-31',
+  },
+];
+
+export function activeAnnouncement(now = new Date()): MonthlyAnnouncement | undefined {
+  return monthlyAnnouncements.find((a) => new Date(a.expires + 'T23:59:59') >= now);
+}
+
 export const specials: Special[] = [
   // --- OCTOBER 2026 ---
   {
