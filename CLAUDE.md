@@ -28,8 +28,8 @@ Slug rules: lowercase, hyphens only, no spaces (e.g. `laser-resurfacing.md`).
 ---
 title: "Treatment Full Name"
 shortName: "Short Name"          # Used in nav, cards — keep under ~24 chars
-seoTitle: "Treatment on Oʻahu | Skin Analysis Medical Spa, Ewa Beach + Aiea"
-metaDescription: "155–160 character meta description. Include location (Ewa Beach / Aiea / Oʻahu), the treatment name, and a key benefit."
+seoTitle: "Treatment on Oʻahu | Skin Analysis Medical Spa, Ewa Beach"
+metaDescription: "155–160 character meta description. Include location (Ewa Beach / Oʻahu), the treatment name, and a key benefit."
 category: "Collagen Induction"   # See valid values below
 benefit: "One-sentence benefit shown on cards."
 summary: "2–3 sentence plain-English explanation shown on the treatments index."

@@ -1,6 +1,6 @@
 # Skin Analysis Medical Spa — skinanalysishi.com
 
-Astro 5 + Tailwind CSS v4 website for Skin Analysis Medical Spa (Ewa Beach + Aiea, Oʻahu). Headless Shopify for the skincare shop. Deployed on Netlify.
+Astro 5 + Tailwind CSS v4 website for Skin Analysis Medical Spa (Ewa Beach, Oʻahu). Headless Shopify for the skincare shop. Deployed on Netlify.
 
 ---
 
