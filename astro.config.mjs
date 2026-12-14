@@ -4,7 +4,6 @@ import mdx from '@astrojs/mdx';
 import preact from '@astrojs/preact';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import partytown from '@astrojs/partytown';
 
 export default defineConfig({
   site: 'https://www.skinanalysishi.com',
@@ -13,7 +12,6 @@ export default defineConfig({
   integrations: [
     mdx(),
     preact({ compat: true }),
-    partytown({ config: { forward: ['dataLayer.push', 'gtag'] } }),
     sitemap({
       filter: (page) => !page.includes('/shop/cart') && !page.includes('/specials'),
     }),

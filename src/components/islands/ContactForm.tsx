@@ -5,7 +5,7 @@ interface Props {
   preselect?: string;
 }
 
-// gtag is defined by the GA4 snippet in BaseHead and forwarded to Partytown
+// gtag is defined by the GA4 snippet in BaseHead
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;

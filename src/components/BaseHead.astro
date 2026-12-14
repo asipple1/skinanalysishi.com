@@ -27,18 +27,17 @@ const siteUrl = 'https://www.skinanalysishi.com';
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteUrl).href;
 ---
 
-<!-- Google Analytics (runs in web worker via Partytown — zero main-thread cost) -->
-<script is:inline type="text/partytown" async src="https://www.googletagmanager.com/gtag/js?id=G-MX7GWWYSB1"></script>
-<script is:inline type="text/partytown">
+<!-- Google Analytics + Google Ads (loaded async on the main thread; Partytown stopped GA4 recording most visits) -->
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-MX7GWWYSB1"></script>
+<script is:inline>
   window.dataLayer = window.dataLayer || [];
-  // Assigned to window so Partytown can forward main-thread gtag() calls (lead events) to it
   window.gtag = function(){dataLayer.push(arguments);};
   gtag('js', new Date());
   gtag('config', 'G-MX7GWWYSB1');
 </script>
 
-<!-- Lead tracking: phone taps (gtag is forwarded to the Partytown worker). No visitor data is sent.
-     Opening the dialer pauses the page, so the dial is held briefly to let the worker send the event. -->
+<!-- Lead tracking: phone taps. No visitor data is sent.
+     Opening the dialer pauses the page, so the dial is held briefly to let the event send. -->
 <script is:inline>
   document.addEventListener('click', function (e) {
     var link = e.target instanceof Element && e.target.closest('a[href^="tel:"]');
