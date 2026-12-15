@@ -98,6 +98,20 @@ function TreatmentDropdown({
   );
 }
 
+/** Lead source saved by the BaseHead script, e.g. "Google Ad (landed on /specials/, Dec 14, 2026)". */
+function readLeadSource(): string {
+  try {
+    const v = JSON.parse(localStorage.getItem('sa_lead_src') || 'null');
+    if (!v?.s) return 'Direct / unknown';
+    const date = new Date(v.t).toLocaleDateString('en-US', {
+      month: 'short', day: 'numeric', year: 'numeric', timeZone: 'Pacific/Honolulu',
+    });
+    return `${v.s} (landed on ${v.p}, ${date})`;
+  } catch {
+    return 'Unknown';
+  }
+}
+
 export default function ContactForm({ treatments, preselect }: Props) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -118,6 +132,8 @@ export default function ContactForm({ treatments, preselect }: Props) {
   const [tried, setTried] = useState(false);
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [leadSource, setLeadSource] = useState('');
+  useEffect(() => setLeadSource(readLeadSource()), []);
 
   const nameOk = name.trim().length >= 2;
   const emailOk = /^.+@.+\..+$/.test(email.trim());
@@ -145,6 +161,7 @@ export default function ContactForm({ treatments, preselect }: Props) {
     params.set('email', email);
     params.set('message', message);
     params.set('newsletter', String(newsletter));
+    params.set('lead_source', leadSource || readLeadSource());
     interests.forEach((id) => params.append('interests', id));
 
     try {
@@ -198,6 +215,7 @@ export default function ContactForm({ treatments, preselect }: Props) {
       class="bg-white p-[clamp(32px,4vw,56px)] rounded-sm flex flex-col gap-6"
     >
       <input type="hidden" name="form-name" value="contact" />
+      <input type="hidden" name="lead_source" value={leadSource} />
       <p class="hidden"><label>Don't fill this out: <input name="bot-field" /></label></p>
 
       {tried && !valid && (

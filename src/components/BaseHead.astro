@@ -36,6 +36,39 @@ const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteUrl).href;
   gtag('config', 'G-MX7GWWYSB1');
 </script>
 
+<!-- Lead source: remembers how a visitor first reached the site (Google Ad, Instagram, etc.) for 30 days,
+     so the contact form can include it. Stores only the source label, landing page and date — no personal data. -->
+<script is:inline>
+  (function () {
+    try {
+      var KEY = 'sa_lead_src', DAY = 864e5, now = Date.now();
+      var q = new URLSearchParams(location.search);
+      var ref = '';
+      try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+      if (ref && ref === location.hostname.replace(/^www\./, '')) ref = '';
+      var src;
+      if (q.get('gclid') || q.get('gbraid') || q.get('wbraid') || q.get('gad_source')) src = 'Google Ad';
+      else if (q.get('utm_source')) src = q.get('utm_source') + (q.get('utm_medium') ? ' / ' + q.get('utm_medium') : '');
+      else if (q.get('fbclid')) src = 'Facebook / Instagram';
+      else if (/(^|\.)google\./.test(ref)) src = 'Google search (not ad)';
+      else if (/(^|\.)bing\.com$|duckduckgo\.com$|yahoo\.com$/.test(ref)) src = 'Other search (' + ref + ')';
+      else if (/instagram\.com$/.test(ref)) src = 'Instagram';
+      else if (/facebook\.com$/.test(ref)) src = 'Facebook';
+      else if (/yelp\.com$/.test(ref)) src = 'Yelp';
+      else if (/linktr\.ee$/.test(ref)) src = 'Linktree';
+      else if (ref) src = 'Referral (' + ref + ')';
+      else src = 'Direct / unknown';
+      var rank = function (s) { return s === 'Google Ad' ? 3 : s === 'Direct / unknown' ? 1 : 2; };
+      var old = null;
+      try { old = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+      if (old && now - old.t > 30 * DAY) old = null;
+      if (!old || rank(src) > rank(old.s)) {
+        localStorage.setItem(KEY, JSON.stringify({ s: src, p: location.pathname, t: now }));
+      }
+    } catch (e) {}
+  })();
+</script>
+
 <!-- Lead tracking: phone taps. No visitor data is sent.
      Opening the dialer pauses the page, so the dial is held briefly to let the event send. -->
 <script is:inline>
