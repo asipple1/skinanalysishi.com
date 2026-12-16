@@ -53,8 +53,12 @@ faqs:
     a: "Home rollers do not reach the depth needed for collagen change and carry infection risk. We recommend professional treatment only."
 beforeAfter:
   - image: "/assets/treaments/skinpen-microneedling/skinpen-ba-acne.png"
+    before: "/assets/treaments/skinpen-microneedling/skinpen-ba-acne-before.jpg"
+    after: "/assets/treaments/skinpen-microneedling/skinpen-ba-acne-after.jpg"
     caption: "Acne scarring, after a SkinPen series"
   - image: "/assets/treaments/skinpen-microneedling/skinpen-ba-neck.png"
+    before: "/assets/treaments/skinpen-microneedling/skinpen-ba-neck-before.jpg"
+    after: "/assets/treaments/skinpen-microneedling/skinpen-ba-neck-after.jpg"
     caption: "Neck lines, after 4 SkinPen sessions"
 related: ["chemical-peels", "diamondglow", "dysport"]
 providerNote:

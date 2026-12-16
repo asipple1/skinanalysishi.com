@@ -5,6 +5,7 @@ import Breadcrumb from '../../components/Breadcrumb.astro';
 import { getCollection } from 'astro:content';
 import { Picture } from 'astro:assets';
 import { getAssetImage } from '../../lib/images';
+import BeforeAfterSlider from '../../components/BeforeAfterSlider.astro';
 import providersTeam from '../../assets/site/providers-team.jpg';
 import { specials } from '../../data/specials';
 
@@ -35,6 +36,13 @@ function fmtExpiry(iso: string) {
     day: 'numeric',
     year: 'numeric',
   });
+}
+
+/** Before/after photos for the slider, when both are present and resolvable. */
+function sliderImages(pair: { before?: string; after?: string }) {
+  const before = getAssetImage(pair.before);
+  const after = getAssetImage(pair.after);
+  return before && after ? { before, after } : undefined;
 }
 
 const siteUrl = 'https://www.skinanalysishi.com';
@@ -245,6 +253,12 @@ const schema = [
               </h2>
             </div>
             <figure class="m-0 flex flex-col gap-3">
+              {sliderImages(d.beforeAfter[0]) ? (
+                <>
+                  <span class="text-xs tracking-[0.22em] uppercase text-ink-3">Drag to compare</span>
+                  <BeforeAfterSlider {...sliderImages(d.beforeAfter[0])!} alt={d.beforeAfter[0].caption} width={880} />
+                </>
+              ) : (
               <div class="relative overflow-hidden aspect-4/3 bg-ivory">
                 {getAssetImage(d.beforeAfter[0].image) && (
                   <Picture
@@ -258,6 +272,7 @@ const schema = [
                   />
                 )}
               </div>
+              )}
               <figcaption class="flex items-center gap-2 text-sm">
                 {d.beforeAfter[0].caption.split(' · ').map((part: string, i: number, arr: string[]) => (
                   <>
@@ -274,6 +289,9 @@ const schema = [
             <div class="flex flex-col gap-[clamp(28px,3vw,44px)] justify-center">
               {d.beforeAfter.slice(1).map((pair: { image: string; caption: string }) => (
                 <figure class="m-0 flex flex-col gap-3">
+                  {sliderImages(pair) ? (
+                    <BeforeAfterSlider {...sliderImages(pair)!} alt={pair.caption} width={480} compact />
+                  ) : (
                   <div class="relative overflow-hidden aspect-4/3 bg-ivory">
                     {getAssetImage(pair.image) && (
                       <Picture
@@ -287,6 +305,7 @@ const schema = [
                       />
                     )}
                   </div>
+                  )}
                   <figcaption class="flex items-center gap-2 text-xs">
                     {pair.caption.split(' · ').map((part: string, i: number, arr: string[]) => (
                       <>

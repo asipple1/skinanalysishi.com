@@ -1,0 +1,183 @@
+---
+/**
+ * Drag-to-compare before/after slider.
+ *
+ * The "after" photo sits underneath; the "before" photo is layered on top and
+ * clipped to the handle position. Works with mouse, touch (horizontal drag,
+ * vertical page scroll still works), and keyboard (arrow keys via a native
+ * range input). The handle sweeps once when the slider first scrolls into
+ * view, unless the visitor prefers reduced motion.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  before: ImageMetadata;
+  after: ImageMetadata;
+  alt: string;
+  /** Rendered width hint for responsive image generation. */
+  width?: number;
+  /** Smaller tags + handle for secondary slots. */
+  compact?: boolean;
+  /** Cap height at this % of the viewport (width shrinks to keep the photo's proportions). */
+  maxVh?: number;
+  class?: string;
+}
+
+const { before, after, alt, width = 880, compact = false, maxVh = 75, class: className = '' } = Astro.props;
+const height = Math.round((width * before.height) / before.width);
+const tag = compact
+  ? 'text-[10px] tracking-[0.18em] px-2 py-1 bottom-2.5'
+  : 'text-[11px] sm:text-xs tracking-[0.2em] px-3 py-1.5 bottom-3 sm:bottom-4';
+---
+
+<ba-slider
+  class={`ba-slider group relative block overflow-hidden bg-ivory select-none touch-pan-y cursor-ew-resize ${className}`}
+  style={`--pos: 50%; aspect-ratio: ${before.width} / ${before.height}; max-width: min(100%, calc(${maxVh}vh * ${(before.width / before.height).toFixed(4)}));`}
+>
+  <!-- After (bottom layer) -->
+  <Picture
+    src={after}
+    alt={`After: ${alt}`}
+    class="absolute inset-0 w-full h-full object-cover pointer-events-none"
+    loading="lazy"
+    width={width}
+    height={height}
+    formats={['avif', 'webp']}
+    draggable="false"
+  />
+  <!-- Before (top layer, clipped) -->
+  <div class="ba-before absolute inset-0 pointer-events-none">
+    <Picture
+      src={before}
+      alt={`Before: ${alt}`}
+      class="absolute inset-0 w-full h-full object-cover"
+      loading="lazy"
+      width={width}
+      height={height}
+      formats={['avif', 'webp']}
+      draggable="false"
+    />
+  </div>
+
+  <span class={`absolute left-3 sm:left-4 ${tag} uppercase font-medium bg-charcoal/70 text-white pointer-events-none`} aria-hidden="true">Before</span>
+  <span class={`absolute right-3 sm:right-4 ${tag} uppercase font-medium bg-charcoal/85 text-white pointer-events-none`} aria-hidden="true">After</span>
+
+  <!-- Divider + handle -->
+  <div class="ba-divider absolute top-0 bottom-0 w-0.5 -ml-px bg-white pointer-events-none" aria-hidden="true">
+    <span
+      class={`ba-handle absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 grid place-items-center rounded-full bg-white text-olive shadow-[0_2px_10px_rgba(42,40,38,0.25)] ring-1 ring-taupe-line transition-transform duration-200 group-active:scale-95 ${compact ? 'size-9' : 'size-12 sm:size-14'}`}
+    >
+      <svg viewBox="0 0 24 24" class={compact ? 'size-4' : 'size-5 sm:size-6'} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8 8l-4 4 4 4M16 8l4 4-4 4M4 12h16" />
+      </svg>
+    </span>
+  </div>
+
+  <!-- Keyboard / screen-reader control -->
+  <input
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    step="1"
+    class="ba-range sr-only"
+    aria-label={`Compare before and after: ${alt}`}
+  />
+</ba-slider>
+
+<style>
+  .ba-before {
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  .ba-divider {
+    left: var(--pos);
+  }
+  .ba-slider:has(.ba-range:focus-visible) .ba-handle {
+    outline: 2px solid var(--color-sage);
+    outline-offset: 3px;
+  }
+</style>
+
+<script>
+  class BaSlider extends HTMLElement {
+    private range!: HTMLInputElement;
+    private dragging = false;
+    private touched = false;
+    private anim = 0;
+
+    connectedCallback() {
+      this.range = this.querySelector('.ba-range')!;
+
+      this.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        this.stopIntro();
+        this.dragging = true;
+        this.setPointerCapture(e.pointerId);
+        this.moveTo(e.clientX);
+      });
+      this.addEventListener('pointermove', (e) => {
+        if (this.dragging) this.moveTo(e.clientX);
+      });
+      const end = () => (this.dragging = false);
+      this.addEventListener('pointerup', end);
+      this.addEventListener('pointercancel', end);
+
+      this.range.addEventListener('input', () => {
+        this.stopIntro();
+        this.set(Number(this.range.value));
+      });
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((en) => en.isIntersecting)) {
+              io.disconnect();
+              this.intro();
+            }
+          },
+          { threshold: 0.6 },
+        );
+        io.observe(this);
+      }
+    }
+
+    private moveTo(clientX: number) {
+      const r = this.getBoundingClientRect();
+      this.set(((clientX - r.left) / r.width) * 100);
+    }
+
+    private set(pct: number) {
+      const p = Math.max(0, Math.min(100, pct));
+      this.style.setProperty('--pos', `${p}%`);
+      this.range.value = String(Math.round(p));
+    }
+
+    private stopIntro() {
+      this.touched = true;
+      cancelAnimationFrame(this.anim);
+    }
+
+    /** One gentle sweep: 50 → 28 → 72 → 50, so visitors see it moves. */
+    private intro() {
+      if (this.touched) return;
+      const keys = [50, 28, 72, 50];
+      const seg = 700;
+      const total = seg * (keys.length - 1);
+      const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      let start = 0;
+      const step = (now: number) => {
+        if (this.touched) return;
+        if (!start) start = now;
+        const el = Math.min(now - start, total);
+        const i = Math.min(Math.floor(el / seg), keys.length - 2);
+        const t = ease((el - i * seg) / seg);
+        this.set(keys[i] + (keys[i + 1] - keys[i]) * t);
+        if (el < total) this.anim = requestAnimationFrame(step);
+      };
+      setTimeout(() => (this.anim = requestAnimationFrame(step)), 250);
+    }
+  }
+
+  if (!customElements.get('ba-slider')) customElements.define('ba-slider', BaSlider);
+</script>

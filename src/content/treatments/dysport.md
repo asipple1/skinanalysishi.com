@@ -53,10 +53,16 @@ faqs:
 realResultsHeadline: "Softening movement. Not changing your face."
 beforeAfter:
   - image: "/assets/treaments/dysport/dysport-ba-1.png"
+    before: "/assets/treaments/dysport/dysport-ba-1-before.jpg"
+    after: "/assets/treaments/dysport/dysport-ba-1-after.jpg"
     caption: "Crow’s feet · Dysport® · 2 weeks"
   - image: "/assets/treaments/dysport/dysport-ba-2.png"
+    before: "/assets/treaments/dysport/dysport-ba-2-before.jpg"
+    after: "/assets/treaments/dysport/dysport-ba-2-after.jpg"
     caption: "Frown line · Dysport® · 2 weeks"
   - image: "/assets/treaments/dysport/dysport-ba-3.png"
+    before: "/assets/treaments/dysport/dysport-ba-3-before.jpg"
+    after: "/assets/treaments/dysport/dysport-ba-3-after.jpg"
     caption: "Crow's feet · Dysport® · 2 weeks"
 related: ["diamondglow"]
 providerNote:

@@ -33,7 +33,12 @@ const treatments = defineCollection({
     howItWorks: z.string(),
     expect: z.array(z.object({ step: z.string(), text: z.string() })).min(1),
     faqs: z.array(z.object({ q: z.string(), a: z.string() })),
-    beforeAfter: z.array(z.object({ image: z.string(), caption: z.string() })).default([]),
+    beforeAfter: z.array(z.object({
+      image: z.string(),            // side-by-side composite (fallback)
+      before: z.string().optional(), // separate photos enable the drag-to-compare slider
+      after: z.string().optional(),
+      caption: z.string(),
+    })).default([]),
     realResultsHeadline: z.string().optional(),
     related: z.array(z.string()).max(3),
     providerNote: z.object({ provider: z.string(), quote: z.string() }),
