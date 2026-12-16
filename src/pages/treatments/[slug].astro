@@ -39,10 +39,10 @@ function fmtExpiry(iso: string) {
 }
 
 /** Before/after photos for the slider, when both are present and resolvable. */
-function sliderImages(pair: { before?: string; after?: string }) {
+function sliderImages(pair: { before?: string; after?: string; focusY?: number }) {
   const before = getAssetImage(pair.before);
   const after = getAssetImage(pair.after);
-  return before && after ? { before, after } : undefined;
+  return before && after ? { before, after, focusY: pair.focusY } : undefined;
 }
 
 const siteUrl = 'https://www.skinanalysishi.com';

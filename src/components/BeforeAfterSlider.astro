@@ -19,12 +19,14 @@ interface Props {
   width?: number;
   /** Smaller tags + handle for secondary slots. */
   compact?: boolean;
-  /** Cap height at this % of the viewport (width shrinks to keep the photo's proportions). */
-  maxVh?: number;
+  /** Frame shape. Photos are cropped to fill it (object-fit: cover). */
+  aspect?: string;
+  /** Vertical crop focus, 0 = top, 100 = bottom. Use when the subject sits off-center. */
+  focusY?: number;
   class?: string;
 }
 
-const { before, after, alt, width = 880, compact = false, maxVh = 75, class: className = '' } = Astro.props;
+const { before, after, alt, width = 880, compact = false, aspect = '4 / 3', focusY = 50, class: className = '' } = Astro.props;
 const height = Math.round((width * before.height) / before.width);
 const tag = compact
   ? 'text-[10px] tracking-[0.18em] px-2 py-1 bottom-2.5'
@@ -33,7 +35,7 @@ const tag = compact
 
 <ba-slider
   class={`ba-slider group relative block overflow-hidden bg-ivory select-none touch-pan-y cursor-ew-resize ${className}`}
-  style={`--pos: 50%; aspect-ratio: ${before.width} / ${before.height}; max-width: min(100%, calc(${maxVh}vh * ${(before.width / before.height).toFixed(4)}));`}
+  style={`--pos: 50%; aspect-ratio: ${aspect};`}
 >
   <!-- After (bottom layer) -->
   <Picture
@@ -44,6 +46,7 @@ const tag = compact
     width={width}
     height={height}
     formats={['avif', 'webp']}
+    style={`object-position: 50% ${focusY}%`}
     draggable="false"
   />
   <!-- Before (top layer, clipped) -->
@@ -56,6 +59,7 @@ const tag = compact
       width={width}
       height={height}
       formats={['avif', 'webp']}
+      style={`object-position: 50% ${focusY}%`}
       draggable="false"
     />
   </div>
@@ -87,6 +91,15 @@ const tag = compact
 </ba-slider>
 
 <style>
+  /* Unlayered so it beats the global `img { height: auto }` reset. */
+  .ba-slider :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
   .ba-before {
     clip-path: inset(0 calc(100% - var(--pos)) 0 0);
   }

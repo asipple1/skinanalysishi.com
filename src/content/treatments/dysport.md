@@ -55,14 +55,17 @@ beforeAfter:
   - image: "/assets/treaments/dysport/dysport-ba-1.png"
     before: "/assets/treaments/dysport/dysport-ba-1-before.jpg"
     after: "/assets/treaments/dysport/dysport-ba-1-after.jpg"
+    focusY: 75
     caption: "Crow’s feet · Dysport® · 2 weeks"
   - image: "/assets/treaments/dysport/dysport-ba-2.png"
     before: "/assets/treaments/dysport/dysport-ba-2-before.jpg"
     after: "/assets/treaments/dysport/dysport-ba-2-after.jpg"
+    focusY: 82
     caption: "Frown line · Dysport® · 2 weeks"
   - image: "/assets/treaments/dysport/dysport-ba-3.png"
     before: "/assets/treaments/dysport/dysport-ba-3-before.jpg"
     after: "/assets/treaments/dysport/dysport-ba-3-after.jpg"
+    focusY: 62
     caption: "Crow's feet · Dysport® · 2 weeks"
 related: ["diamondglow"]
 providerNote:

@@ -37,6 +37,7 @@ const treatments = defineCollection({
       image: z.string(),            // side-by-side composite (fallback)
       before: z.string().optional(), // separate photos enable the drag-to-compare slider
       after: z.string().optional(),
+      focusY: z.number().min(0).max(100).optional(), // slider crop focus, 0 = top
       caption: z.string(),
     })).default([]),
     realResultsHeadline: z.string().optional(),
