@@ -18,7 +18,7 @@ pricing:
   - label: "New-client minimum"
     value: "20 units ($300)"
   - label: "Typical treatment"
-    value: "Starting at $300, varies with areas treated"
+    value: "Starting at $300. May be more depending on your individual muscle movement and the areas treated"
   - label: "Aspire Rewards"
     value: "Savings available, but may vary"
 concerns: ["fine-lines-wrinkles", "preventative-skin-health"]
