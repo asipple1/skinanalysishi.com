@@ -13,7 +13,10 @@ const locations = await getCollection('locations');
 
 const preselect = Astro.url.searchParams.get('t') ?? undefined;
 
-const treatmentOptions = treatments.map((t) => ({ id: t.id, label: t.data.title }));
+const treatmentOptions = [
+  { id: 'consultation', label: 'Free Consultation' },
+  ...treatments.map((t) => ({ id: t.id, label: t.data.title })),
+];
 
 const steps = [
   { num: '01', heading: 'We reach out', body: "We'll call you within one business day to talk through your goals, answer your questions and find a time that works." },
