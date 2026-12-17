@@ -34,7 +34,7 @@ const locations = await getCollection('locations');
             <dd class="m-0 flex flex-col gap-0.5">
               <a href={`tel:${l.data.tel}`} class="text-charcoal no-underline transition-colors duration-250 hover:text-olivee">{l.data.phone}</a>
               {l.data.phone2 && l.data.tel2 && (
-                <a href={`tel:${l.data.tel2}`} class="text-charcoal no-underline transition-colors duration-250 hover:text-olivee">{l.data.phone2}</a>
+                <span class="text-ink-3 text-sm">No answer? Backup: <a href={`tel:${l.data.tel2}`} class="text-charcoal no-underline transition-colors duration-250 hover:text-olivee">{l.data.phone2}</a></span>
               )}
             </dd>
           </dl>
