@@ -111,6 +111,11 @@ const testimonials = defineCollection({
     text: z.string(),
     name: z.string(),
     detail: z.string(),
+    rating: z.number().int().min(1).max(5).optional(),
+    /** Month of the Google review, YYYY-MM */
+    date: z.string().regex(/^\d{4}-\d{2}$/).optional(),
+    /** Reviewer's Google profile photo (hotlinked; falls back to an initial) */
+    photo: z.string().url().optional(),
     placeholder: z.boolean().optional(),
   }),
 });

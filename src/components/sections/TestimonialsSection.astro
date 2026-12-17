@@ -2,12 +2,35 @@
 import Testimonials from '../islands/Testimonials';
 import { getCollection } from 'astro:content';
 
-const testimonialEntries = await getCollection('testimonials');
+// Google Business Profile summary. Update these when you refresh the reviews.
+const googleRating = 5.0;
+const googleReviewCount = 89;
+const googleReviewsUrl = 'https://www.google.com/maps/place/?q=place_id:ChIJAx0IUj5vAHwRqu3jKUmZXcE';
+
+const testimonialEntries = (await getCollection('testimonials')).filter(
+  (t) => !(import.meta.env.PROD && t.data.placeholder),
+);
+
+const monthLabel = (ym?: string) => {
+  if (!ym) return undefined;
+  const [y, m] = ym.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+};
 ---
 
 <section aria-labelledby="voices-h">
   <Testimonials
     client:visible
-    testimonials={testimonialEntries.map((t) => ({ text: t.data.text, name: t.data.name, detail: t.data.detail }))}
+    googleRating={googleRating}
+    googleReviewCount={googleReviewCount}
+    googleReviewsUrl={googleReviewsUrl}
+    testimonials={testimonialEntries.map((t) => ({
+      text: t.data.text,
+      name: t.data.name,
+      detail: t.data.detail,
+      rating: t.data.rating,
+      date: monthLabel(t.data.date),
+      photo: t.data.photo,
+    }))}
   />
 </section>

@@ -1,23 +1,102 @@
 [
   {
-    "id": "amanda-mcdonald",
-    "text": "I had an amazing experience. I got Dermaplaning and a Diamond Glow treatment! Allison was extremely knowledgeable, professional, kind and made the experience one to remember. 10 out of 10 recommend.",
-    "name": "Amanda McDonald",
-    "detail": "Dermaplaning + DiamondGlow®",
+    "id": "corrina",
+    "text": "Everything was explained thoroughly, and I felt comfortable and well-informed throughout the entire process. I was initially nervous and skeptical about trying somewhere new, but I’m so glad I did! Allison is absolutely wonderful—knowledgeable, professional, and genuinely caring.",
+    "name": "Corrina",
+    "detail": "First-time client",
+    "rating": 5,
+    "date": "2026-12",
+    "photo": "https://lh3.googleusercontent.com/a/ACg8ocLs_AKm55mt_z4DUe6hLzmdhodEYpXPGbwrYlZrGtjIKdI_Eg",
     "placeholder": false
   },
   {
-    "id": "victoria-gonzales",
-    "text": "The personal care Allison and Sara provide is unmatched! Thanks to their professional and expert knowledge and personal tailoring to my needs, my skin has never looked better.",
-    "name": "Victoria Gonzales",
+    "id": "lexi-b",
+    "text": "Great experience, very knowledgeable and friendly staff. Will return.",
+    "name": "Lexi B.",
     "detail": "Skin Analysis client",
+    "rating": 5,
+    "date": "2026-11",
+    "photo": "https://lh3.googleusercontent.com/a/ACg8ocIKJ4YLMQSlmS854AH0lXrrEVjIT7kersTe9_r0njWxla9j8iA",
     "placeholder": false
   },
   {
-    "id": "erin-roberts",
-    "text": "Skin Analysis is my go-to for all things face related! I am always thrilled with my Dysport results, nurse Ally is phenomenal, and the facility is clean and comfortable. Highly recommend!",
-    "name": "Erin Roberts",
-    "detail": "Dysport®",
+    "id": "debra-t",
+    "text": "It’s reassuring that both Sarah and Allison have nursing backgrounds. On top of their knowledge and experience, they are both kind, caring, and fun. … Also, my budget is limited, and they never pushed any extra products or services on me that I was not interested in.",
+    "name": "Debra T.",
+    "detail": "Facials + skincare",
+    "rating": 5,
+    "date": "2026-11",
+    "photo": "https://lh3.googleusercontent.com/a/ACg8ocJ8foFff0f945tbbjr5t2IoYyilKv1SngOP_53z7w-UtKgIbw",
+    "placeholder": false
+  },
+  {
+    "id": "tori-r",
+    "text": "Very nice location, clean environment, and wonderful aesthetic injector! She instantly made me feel comfortable and was so sweet, I would just go back for her alone!",
+    "name": "Tori R.",
+    "detail": "Injectables",
+    "rating": 5,
+    "date": "2026-10",
+    "photo": "https://lh3.googleusercontent.com/a-/ALV-UjWuRHAKn9yf_evkwBEryQKnd2wc8x5CHGCG84gHy7BfHaBE5IhO",
+    "placeholder": false
+  },
+  {
+    "id": "karly-p",
+    "text": "I received a phone call shortly after inquiring online to talk about my concerns and they were very transparent with pricing and what services would best fit me. … She really talked me through the process and made it as comfortable as possible. … I really appreciated seeing the before and after pictures that she took throughout.",
+    "name": "Karly P.",
+    "detail": "Chemical peel series + DiamondGlow®",
+    "rating": 5,
+    "date": "2026-10",
+    "photo": "https://lh3.googleusercontent.com/a/ACg8ocKqs8p3xbbmuQfrkl94iu6IbIe6O34YUHKHcrNKIn73JxkD6Q",
+    "placeholder": false
+  },
+  {
+    "id": "bernadette-w",
+    "text": "Great people they truly care about their patients!",
+    "name": "Bernadette W.",
+    "detail": "Skin Analysis client",
+    "rating": 5,
+    "date": "2026-10",
+    "photo": "https://lh3.googleusercontent.com/a-/ALV-UjWo6pHujIjv-21GrtNsqmiJBD4JmE5o_QAV_TyfAo71NVKxngWd",
+    "placeholder": false
+  },
+  {
+    "id": "bobbie-lynn-k",
+    "text": "Been with Skin Analysis for about a year now & they never disappoint! Their professionalism and thorough explanation of any treatment before they do anything is greatly appreciated. I feel safe and confident that they know what they're doing and not trying to just make money off of me.",
+    "name": "Bobbie-Lynn K.",
+    "detail": "DiamondGlow® client for a year",
+    "rating": 5,
+    "date": "2026-10",
+    "photo": "https://lh3.googleusercontent.com/a-/ALV-UjW7zBQdZRXdpjSd_qrBB_52Jq_s2Doq3cjnJFQ0wo2_frxBjRGDug",
+    "placeholder": false
+  },
+  {
+    "id": "vanessa-s",
+    "text": "What keeps me coming back is how thoughtful she is about recommending what my skin actually needs, rather than simply doing whatever is popular, trying to sell me something, or automatically doing whatever I ask for.",
+    "name": "Vanessa S.",
+    "detail": "Sees Sarah",
+    "rating": 5,
+    "date": "2026-10",
+    "photo": "https://lh3.googleusercontent.com/a-/ALV-UjW_wrq78ENXe6kJvPDBrtkkU1ZjUdrT13h3jNauSztCwMg4xfbd6g",
+    "placeholder": false
+  },
+  {
+    "id": "alina-t",
+    "text": "Allison is so knowledgeable and friendly, and the facials feel so good. She takes into consideration your goals, lifestyle, and health issues and creates the best possible treatment for you.",
+    "name": "Alina T.",
+    "detail": "Facials",
+    "rating": 5,
+    "date": "2026-09",
+    "photo": "https://lh3.googleusercontent.com/a/ACg8ocKt7gUcLa3Wa5ETzdwfrH80yUGZRUdcn2a8Ia4T1AT3OP7MFA",
+    "placeholder": false
+  },
+  {
+    "id": "diana",
+    "text": "I absolutely love Skin Analysis! … I highly recommend them for their professionalism, knowledge, products and most importantly, their commitment to providing the best care for my skin!",
+    "name": "Diana",
+    "detail": "Returning client",
+    "rating": 5,
+    "date": "2026-09",
+    "photo": "https://lh3.googleusercontent.com/a-/ALV-UjUr1SPSUrnUH8oVMAheWr0DU44_xWGe7x3BUhnYWXLwzyjQNfvs",
     "placeholder": false
   }
 ]
