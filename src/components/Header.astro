@@ -60,15 +60,9 @@ const navItems = [
         <CartButton client:idle />
         <a
           href="tel:+18082138383"
-          class="phone-link text-charcoal text-[14px] font-medium no-underline hover:text-olive transition-colors duration-200 whitespace-nowrap"
-        >
-          808-213-8383
-        </a>
-        <a
-          href="/contact/"
           class="book-btn bg-charcoal text-ivory px-[22px] py-3 text-sm font-medium whitespace-nowrap no-underline transition-[background] duration-[250ms] hover:bg-olive"
         >
-          Book an Appointment
+          Call to Book<span class="book-num"> · 808-213-8383</span>
         </a>
         <!-- Mobile menu toggle — vanilla JS, no Preact island -->
         <button
@@ -223,11 +217,11 @@ const navItems = [
     .desktop-nav { display: none !important; }
     .mobile-menu-btn { display: flex; }
   }
-  @media (max-width: 767px) {
-    .phone-link { display: none; }
-  }
   @media (max-width: 599px) {
     .book-btn { display: none; }
+  }
+  @media (max-width: 1199px) {
+    .book-num { display: none; }
   }
   .call-bar { display: none; }
   @media (max-width: 959px) {

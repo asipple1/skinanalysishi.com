@@ -159,15 +159,6 @@ const globalSchema = [
     <Footer />
     <CartDrawer client:idle />
 
-    <!-- Mobile sticky booking bar -->
-    <div id="mobile-book-bar" class="fixed left-4 right-4 bottom-4 z-60" style="display:none">
-      <a
-        href="/contact/"
-        class="block bg-charcoal text-ivory text-center py-4 text-[15px] font-medium shadow-[0_8px_24px_rgb(42_40_38/0.18)] no-underline"
-      >
-        Book an Appointment
-      </a>
-    </div>
     <script is:inline define:vars={{ announcementId: featuredSpecial?.id ?? '' }}>
       const bar = document.getElementById('announcement-bar');
       const dismissBtn = document.getElementById('dismiss-announcement');
@@ -182,21 +173,6 @@ const globalSchema = [
             bar.style.display = 'none';
           });
         }
-      }
-    </script>
-    <script>
-      const mobileBookBar = document.getElementById('mobile-book-bar');
-      if (mobileBookBar) {
-        const mobileQuery = window.matchMedia('(max-width: 959px)');
-        let visible = false;
-        const updateBookBar = () => {
-          if (!mobileQuery.matches) return;
-          const shouldShow = window.scrollY > 700;
-          if (shouldShow === visible) return;
-          visible = shouldShow;
-          mobileBookBar.style.display = visible ? 'block' : 'none';
-        };
-        window.addEventListener('scroll', updateBookBar, { passive: true });
       }
     </script>
     <script>
