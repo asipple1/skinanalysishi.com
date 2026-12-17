@@ -51,7 +51,9 @@ const schema = [
     provider: { '@id': `${siteUrl}/#org` },
     areaServed: { '@type': 'AdministrativeArea', name: 'Oʻahu, Hawaiʻi' },
     offers: d.pricing.map((p: { label: string; value: string }) => {
-      const numericPrice = parseFloat(p.value.replace(/[^0-9.]/g, ''));
+      // First dollar amount only, so "20 units ($300)" reads as 300, not 20300
+      const dollarMatch = p.value.match(/\$\s*([\d,]+(?:\.\d+)?)/);
+      const numericPrice = dollarMatch ? parseFloat(dollarMatch[1].replace(/,/g, '')) : NaN;
       const offer: Record<string, unknown> = {
         '@type': 'Offer',
         name: p.label,
