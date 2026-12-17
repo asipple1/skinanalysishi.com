@@ -81,7 +81,12 @@ function fmtExpiry(iso: string) {
                           </span>
                         )}
                         {s.originalPrice && (
-                          <span class="text-[15px] text-ink-3 line-through">{s.originalPrice}</span>
+                          <span class="text-[15px] text-ink-3">
+                            <span class="sr-only">Regular price </span><s>{s.originalPrice}</s>
+                          </span>
+                        )}
+                        {s.priceNote && (
+                          <span class="text-[15px] text-ink-2">{s.priceNote}</span>
                         )}
                       </div>
                     )}

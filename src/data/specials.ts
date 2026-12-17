@@ -9,6 +9,8 @@ export interface Special {
   treatmentSlugs: string[];
   originalPrice?: string;
   salePrice?: string;
+  /** Shown after the prices, e.g. "for 3 sessions, plus tax" */
+  priceNote?: string;
   href: string;
 }
 
@@ -29,9 +31,9 @@ export const monthlyAnnouncements: MonthlyAnnouncement[] = [
   {
     id: 'dec-2026-holiday-glow',
     headline: 'The Holiday Glow Event',
-    teaser: 'Free microneedling, bonus gift cards & more',
+    teaser: 'Microneedling buy 2, get 1 free, bonus gift cards & more',
     metaDescription:
-      'Holiday specials in Ewa Beach: a free microneedling session, $50 bonus gift vouchers, 50% off skincare, free dermaplaning and a free gift duo. Ends Dec 31.',
+      'Holiday specials in Ewa Beach: 3 microneedling sessions for $1,000 (normally $1,500), $50 bonus gift vouchers, 50% off skincare, free dermaplaning and a free gift duo. Ends Dec 31.',
     expires: '2026-12-31',
   },
 ];
@@ -192,7 +194,7 @@ export const specials: Special[] = [
     id: 'dec-microneedling',
     title: 'Microneedling SkinPen® Offer',
     description:
-      'Microneedling improves skin texture, softens fine lines and wrinkles, minimizes the appearance of acne scars and pores, and promotes firmer, smoother looking skin. Buy 2 microneedling sessions, get the 3rd free, and enjoy 3 sessions for the price of 2. That\'s a $500 treatment, on us.',
+      'Microneedling improves skin texture, softens fine lines and wrinkles, minimizes the appearance of acne scars and pores, and promotes firmer, smoother looking skin. Buy 2 microneedling sessions, get the 3rd free: 3 full face sessions for $1,000 plus tax (normally $1,500). That\'s a $500 treatment, on us.',
     offer: 'Buy 2 Get 1 Free, a $500 value',
     month: 'December 2026',
     expires: '2026-12-31',
@@ -200,6 +202,7 @@ export const specials: Special[] = [
     treatmentSlugs: ['skinpen-microneedling'],
     originalPrice: '$1,500',
     salePrice: '$1,000',
+    priceNote: 'for 3 sessions, plus tax',
     href: '/treatments/skinpen-microneedling/',
   },
   {

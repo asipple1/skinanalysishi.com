@@ -150,7 +150,8 @@ const schema = [
                 {(s.salePrice || s.originalPrice) && (
                   <div class="flex items-baseline gap-2">
                     {s.salePrice && <span class="font-serif font-light text-[22px] leading-none text-charcoal">{s.salePrice}</span>}
-                    {s.originalPrice && <span class="text-[13px] text-ink-3 line-through">{s.originalPrice}</span>}
+                    {s.originalPrice && <span class="text-[13px] text-ink-3"><span class="sr-only">Regular price </span><s>{s.originalPrice}</s></span>}
+                    {s.priceNote && <span class="text-[13px] text-ink-2">{s.priceNote}</span>}
                   </div>
                 )}
               </div>
