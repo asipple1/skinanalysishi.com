@@ -48,5 +48,5 @@ providerNote:
 heroImage: "/assets/treaments/diamondglow-body/diamondglow-body-secondary.jpg"
 secondaryImage: "/assets/treaments/diamondglow-body/diamond-glow-body-sarah.jpg"
 
-featured: true
+featured: false
 ---

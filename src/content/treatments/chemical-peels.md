@@ -54,5 +54,5 @@ providerNote:
   quote: "A peel is only as good as the routine around it. We plan your home care alongside your in-office treatments."
 heroImage: "/assets/treaments/chemical-peels/chemical-peels.jpg"
 secondaryImage: "/assets/treaments/chemical-peels/chemical-peels-secondary.png"
-featured: true
+featured: false
 ---
