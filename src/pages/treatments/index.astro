@@ -98,7 +98,7 @@ const concerns = (await getCollection('concerns')).sort((a, b) => a.data.order -
           </dl>
           <div class="flex gap-3 flex-wrap">
             <Btn href={`/treatments/${t.id}/`} size="sm">Explore Treatment</Btn>
-            <Btn href="/contact/" variant="outline" size="sm">Book</Btn>
+            <Btn href={`/contact/?t=${t.id}&msg=${encodeURIComponent(`I'd like to book ${t.data.title}.`)}`} variant="outline" size="sm" aria-label={`Book ${t.data.shortName ?? t.data.title}`}>Book</Btn>
           </div>
         </div>
       </article>
