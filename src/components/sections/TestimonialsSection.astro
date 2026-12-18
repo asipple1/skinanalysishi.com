@@ -1,11 +1,8 @@
 ---
 import Testimonials from '../islands/Testimonials';
 import { getCollection } from 'astro:content';
+import { googleRating, googleReviewCount, googleReviewsUrl } from '../../data/google-reviews';
 
-// Google Business Profile summary. Update these when you refresh the reviews.
-const googleRating = 5.0;
-const googleReviewCount = 89;
-const googleReviewsUrl = 'https://www.google.com/maps/place/?q=place_id:ChIJAx0IUj5vAHwRqu3jKUmZXcE';
 
 const testimonialEntries = (await getCollection('testimonials')).filter(
   (t) => !(import.meta.env.PROD && t.data.placeholder),

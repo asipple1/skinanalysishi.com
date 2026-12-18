@@ -13,8 +13,9 @@ const navItems = [
   { label: 'Skin Concerns', href: '/skin-concerns/' },
   { label: 'Treatments', href: '/treatments/' },
   { label: 'About', href: '/about/' },
-  { label: 'Skincare Shop', href: '/shop/' },
-  { label: 'Journal', href: '/journal/' },
+  { label: 'Shop', href: '/shop/' },
+  // Journal stays in the phone menu and footer, not the desktop bar
+  { label: 'Journal', href: '/journal/', mobileOnly: true },
   { label: 'Contact', href: '/contact/' },
 ];
 ---
@@ -43,7 +44,7 @@ const navItems = [
 
       <!-- Desktop nav -->
       <nav aria-label="Primary" class="desktop-nav flex gap-[30px] text-[15px]">
-        {navItems.map(({ label, href }) => (
+        {navItems.filter((i) => !i.mobileOnly).map(({ label, href }) => (
           <Btn
             href={href}
             variant="nav"

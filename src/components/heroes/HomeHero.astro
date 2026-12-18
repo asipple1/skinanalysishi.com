@@ -1,5 +1,6 @@
 ---
 import Btn from "../Btn.astro";
+import { googleRating, googleReviewCount, googleReviewsUrl } from "../../data/google-reviews";
 import { Picture } from "astro:assets";
 import heroPortrait from "../../assets/site/hero-image.jpg";
 import palmFrondsPosterSrc from "../../assets/site/palm-fronds-poster.jpg";
@@ -73,6 +74,19 @@ const placeholder = `data:image/jpeg;base64,${placeholderBuf.toString("base64")}
           >Explore Treatments <span aria-hidden="true">→</span></Btn
         >
       </div>
+      <a
+        href={googleReviewsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="self-start inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-charcoal no-underline hover:text-olivee transition-colors duration-250"
+      >
+        <span class="inline-flex gap-0.5 text-[#C9A227]" role="img" aria-label={`${googleRating} out of 5 stars`}>
+          {Array.from({ length: 5 }, () => (
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M10 1.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L10 14.9l-5.25 2.7 1-5.8L1.5 7.7l5.9-.9z" /></svg>
+          ))}
+        </span>
+        <span><strong class="font-medium">{googleRating.toFixed(1)}</strong> on Google · {googleReviewCount} reviews · <span class="whitespace-nowrap">Nurse-owned in Ewa Beach</span></span>
+      </a>
       <p class="text-sm text-ink-3 m-0">
         Every new client starts with a conversation with one of our nurses.
         Prefer to write? <a href="/contact/" class="text-charcoal underline underline-offset-2 hover:text-olivee">Send us a message</a> and we'll call you.
