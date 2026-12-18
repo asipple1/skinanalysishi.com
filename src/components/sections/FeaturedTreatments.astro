@@ -41,7 +41,7 @@ const treatments = (await getCollection('treatments'))
           aria-roledescription="slide"
           aria-label={`${i + 1} of ${treatments.length}`}
         >
-          <a href={`/treatments/${t.id}/`} aria-label={`Explore ${t.data.title}`} class="block aspect-[4/5] overflow-hidden no-underline img-zoom">
+          <a href={`/treatments/${t.id}/`} aria-label={`Explore ${t.data.title}`} class="block aspect-[4/3] sm:aspect-[4/5] overflow-hidden no-underline img-zoom">
             <div class="zoom-inner w-full h-full">
               <Picture
                 src={getAssetImage(t.data.heroImage) ?? consultationHero}
