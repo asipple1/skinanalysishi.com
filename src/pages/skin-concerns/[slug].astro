@@ -23,9 +23,10 @@ const treatments = d.treatments
 <BaseLayout
   title={d.seoTitle}
   description={d.metaDescription}
+  currentNav="Skin Concerns"
 >
   <div class="max-w-site mx-auto px-gutter py-section-sm">
-    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Skin Concerns' }, { label: d.title }]} class="mb-6" />
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Skin Concerns', href: '/skin-concerns/' }, { label: d.title }]} class="mb-6" />
     <div class="flex flex-col gap-6 max-w-190 mb-[clamp(56px,7vw,96px)]">
       <span class="text-xs tracking-[0.22em] uppercase text-sage">Skin Concern</span>
       <h1 class="font-serif font-light text-h1-lg leading-[0.98] tracking-tight m-0">{d.title}</h1>

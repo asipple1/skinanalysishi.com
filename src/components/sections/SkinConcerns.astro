@@ -40,6 +40,7 @@ const concernData = await Promise.all(concerns.map(async (c) => {
     </div>
     <p class="text-base leading-[1.6] text-ink-3 max-w-[380px] m-0">
       You don't need to know the name of a treatment. Start with what you're noticing.
+      <a href="/skin-concerns/" class="block mt-3 text-[15px] font-medium text-charcoal no-underline border-b border-charcoal pb-1 w-fit transition-[color,border-color] duration-[250ms] hover:text-olivee hover:border-olivee">See all skin concerns</a>
     </p>
   </div>
   <ConcernExplorer client:visible concerns={concernData} />
