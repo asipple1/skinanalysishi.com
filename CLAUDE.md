@@ -12,6 +12,52 @@ Always validate changes with `npm run build` before committing.
 
 ---
 
+## Site decisions (read before reviewing or suggesting changes)
+
+The owners, Sarah and Allison, made these choices on purpose (Dec 2026). Treat them as settled. When reviewing the site or an outside audit, check the site *against* these decisions. Don't re-suggest the opposite. Flag something only if the site doesn't match a decision, or if it's a genuinely new problem. If an audit recommends against a decision here, say so and leave it out.
+
+### Booking
+
+- **Booking is by phone, on purpose.** New clients call so the team can talk with them and vet them before booking. **Do not suggest an online booking tool or calendar** (Square, Fresha, Calendly, etc.). The owners know it's a trade-off.
+- **"Call to Book · 808-213-8383" (`tel:+18082138383`) is the main action on every page.** The contact form is the secondary "Prefer to write? Send us a message and we'll call you back" option, and its wording says we'll *call* within one business day.
+- **Exception:** the "Book {treatment}" button near the top of each treatment page and the "Book" buttons on `/treatments/` open the contact form pre-filled with that treatment (`/contact/?t=<slug>&msg=…`). Keep these.
+- "Free Consultation" links go to `/contact/?t=consultation`, which ticks "Free Consultation" in the form.
+
+### Contact details
+
+- **Main number: 808-213-8383.** **Backup: 808-979-1098**, shown only as a labeled backup line ("No answer? Backup line: …") in the footer, the contact page and the homepage location card. Everywhere else, list only the main number.
+- **Hours:** Mon–Sat, 8:30 am – 6:00 pm, by appointment. Sunday reserved for families (closed Sunday). Use this wording everywhere.
+
+### Pricing
+
+- **Dysport:** $15 / unit with a 20-unit new-client minimum, so it starts at $300. Show both forms ("$15 / unit · from $300"), because some clients think per unit and some per visit. It may cost more depending on the person's muscle movement and the areas treated.
+- **Dermaplaning:** starting at $175.
+- **"Call for pricing" on purpose:** Red Light Therapy (no price set yet) and DiamondGlow Body. Don't flag these as missing prices.
+- **Specials:** show the sale price, the struck-through regular price, and what it's for (e.g. "$1,000 ~~$1,500~~ for 3 sessions, plus tax"), using `priceNote` in `src/data/specials.ts`. Never show two bare prices side by side.
+
+### Reviews and photos
+
+- **Homepage reviews are a manual snapshot** of the 10 newest Google reviews in `src/data/testimonials.json`, refreshed monthly when asked. **Don't suggest automating this** with the Google API or a widget. The owners decided monthly by hand is right.
+- The rating and count (e.g. 5.0 · 89) live in `src/data/google-reviews.ts` and show in the hero and the reviews section. Update them with each refresh.
+- **Review rules:** first name and last initial only. Trim, but never reword (mark trims with …). Leave out named skin conditions (melasma, acne, rosacea, etc.) and anything that reads like a guaranteed result. Keep "Individual results vary."
+- **Before/after photos:** signed media consent is on file for every client photo on the site (confirmed Dec 2026). Don't flag consent for existing photos. For any **new** client photo, confirm consent before adding it.
+
+### Not now
+
+- **Memberships are on hold.** Don't add a Memberships page or menu item, or suggest one, until the owners ask.
+
+### Layout (settled)
+
+- **Homepage, 8 sections in this order:** hero (with the Google rating line) → concern picker → "Your skin doesn't need a trend. It needs a plan." → "Treatments we trust" (4 featured: Dysport, DiamondGlow Facial, Dermaplaning, SkinPen) → results → Meet Sarah + Allison → reviews → closing call + location section.
+- **Desktop menu:** Skin Concerns, Treatments, About, Shop, Contact, plus "Call to Book". Journal is in the footer and phone menu only.
+- `/skin-concerns/` is the concerns index page. The menu, footer and breadcrumbs link there, not to `/#concerns`.
+
+### Known, accepted gaps
+
+- Taps on phone buttons aren't tracked in GA4 (only contact form submissions are, as `generate_lead`). This is a possible future improvement, not a bug.
+
+---
+
 ## Adding a Treatment
 
 ### 1. Create the markdown file
@@ -167,15 +213,17 @@ The schema renderer extracts numeric values from `value` strings to populate `sc
 Dysport unit price is set in `src/content/treatments/dysport.md`. The `priceFrom` field shows on cards; the `pricing` array is the detail table:
 
 ```yaml
-priceFrom: "$15 / unit"
+priceFrom: "$15 / unit · from $300"
 pricing:
   - label: "Price per unit"
     value: "$15 / unit"
-  - label: "Forehead (approx.)"
-    value: "30–50 units"
-  - label: "Glabella (approx.)"
-    value: "50–70 units"
+  - label: "New-client minimum"
+    value: "20 units ($300)"
+  - label: "Typical treatment"
+    value: "Starting at $300. May be more depending on your individual muscle movement and the areas treated"
 ```
+
+The Offer schema takes the **first** dollar amount in each value, so "20 units ($300)" is read as 300.
 
 ---
 
@@ -374,34 +422,47 @@ Set `"main": true` on the primary location (used for org-level schema).
 
 ```json
 {
-  "id": "amanda-mcdonald",
-  "text": "Full testimonial text...",
-  "name": "Amanda M.",
-  "detail": "DiamondGlow client",
+  "id": "tori-r",
+  "text": "Excerpt of the Google review, trimmed with … but never reworded.",
+  "name": "Tori R.",
+  "detail": "Injectables",
+  "rating": 5,
+  "date": "2026-10",
+  "photo": "https://lh3.googleusercontent.com/a-/…",
   "placeholder": false
 }
 ```
 
-Set `"placeholder": true` on entries that are not yet real — they are filtered out in production rendering.
+The entries are the 10 newest Google reviews, newest first, refreshed monthly (see **Site decisions → Reviews and photos**). `date` is the review month (`YYYY-MM`). `photo` is the reviewer's Google profile photo URL with any `=s…` size suffix removed. It's hotlinked, not copied, and falls back to an initial if it fails to load. Update the rating and count in `src/data/google-reviews.ts` at the same time.
+
+To refresh: open the Google listing by place ID (`https://www.google.com/maps/place/?q=place_id:ChIJAx0IUj5vAHwRqu3jKUmZXcE`). **Don't click the sponsored result in a Google search; it's the practice's own ad.** Sort by Newest, take the 10 newest reviews that have text (skip owner replies), and apply the review rules.
+
+Set `"placeholder": true` on entries that are not yet real. They're filtered out in production builds.
 
 ---
 
 ## Specials Page
 
-`src/pages/specials/index.astro` has a `specials` array at the top of the file. Add entries directly:
+Specials live in `src/data/specials.ts`: a `specials` array of monthly offers and a `monthlyAnnouncements` array for the site-wide banner and the specials page's meta description. Entries past their `expires` date are left out, but only when the site is next built, because it's a static site. After a month ends, trigger a deploy, or add the next month's specials, so the old ones come down.
 
 ```typescript
-const specials = [
-  {
-    title: "October Skin Reset",
-    description: "15% off SkinPen microneedling series bookings in October.",
-    expires: "2024-10-31",
-    treatment: "skinpen-microneedling",   // optional — links to treatment page
-  },
-];
+{
+  id: 'dec-microneedling',
+  title: 'Microneedling SkinPen® Offer',
+  description: 'Buy 2 microneedling sessions, get the 3rd free: 3 full face sessions for $1,000 plus tax (normally $1,500).',
+  offer: 'Buy 2 Get 1 Free, a $500 value',
+  month: 'December 2026',
+  expires: '2026-12-31',
+  category: 'Packages',
+  treatmentSlugs: ['skinpen-microneedling'],
+  originalPrice: '$1,500',
+  salePrice: '$1,000',
+  priceNote: 'for 3 sessions, plus tax',   // always say what the sale price buys
+  href: '/treatments/skinpen-microneedling/',
+},
 ```
 
-Remove entries when they expire.
+Never promise "free" treatments in the banner or meta description unless the offer really is free on its own.
 
 ---
 
