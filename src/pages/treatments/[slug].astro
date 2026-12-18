@@ -443,12 +443,15 @@ const schema = [
       Ready when you are.
     </h2>
     <p class="text-lg leading-[1.6] text-ink-2 m-0 max-w-130">
-      Book {d.shortName} directly, or start with a complimentary consultation if you'd like to talk it through first.
+      Call to book {d.shortName}, or start with a free consultation if you'd like to talk it through first.
     </p>
     <div class="flex gap-3 flex-wrap justify-center">
-      <Btn href={`/contact/?t=${t.id}&msg=${encodeURIComponent(`I'd like to book ${d.title}.`)}`}>Book an Appointment</Btn>
+      <Btn href="tel:+18082138383">Call to Book · 808-213-8383</Btn>
       <Btn href="/contact/?t=consultation" variant="outline">Free Consultation</Btn>
     </div>
+    <span class="text-sm text-ink-3">
+      Prefer to write? <a href={`/contact/?t=${t.id}&msg=${encodeURIComponent(`I'd like to book ${d.title}.`)}`} class="border-b border-taupe-line-2 no-underline text-charcoal hover:text-olivee">Send us a message</a> and we'll call you back.
+    </span>
   </section>
 
   <style>
