@@ -32,6 +32,7 @@ The owners, Sarah and Allison, made these choices on purpose (Dec 2026). Treat t
 
 - **Dysport:** $15 / unit with a 20-unit new-client minimum, so it starts at $300. Show both forms ("$15 / unit · from $300"), because some clients think per unit and some per visit. It may cost more depending on the person's muscle movement and the areas treated.
 - **Dermaplaning:** starting at $175.
+- **Chemical peels:** the SkinMedica® Vitalize Peel ($225) is the only peel offered. No Illuminize Peel and no ZO® peels.
 - **"Call for pricing" on purpose:** Red Light Therapy (no price set yet) and DiamondGlow Body. Don't flag these as missing prices.
 - **Specials:** show the sale price, the struck-through regular price, and what it's for (e.g. "$1,000 ~~$1,500~~ for 3 sessions, plus tax"), using `priceNote` in `src/data/specials.ts`. Never show two bare prices side by side.
 
