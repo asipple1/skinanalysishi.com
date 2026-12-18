@@ -5,6 +5,8 @@
 // `source: 'client'` = a Skin Analysis client (signed media consent on file).
 // `source: 'manufacturer'` = a product maker's marketing photo. These MUST keep
 // a visible `credit` line saying so; never present them as our own clients.
+// No chemical peel photos: the practice only offers the SkinMedica® Vitalize Peel,
+// and the old ZO® 3-Step Peel photos were removed (Dec 2026).
 
 export interface ResultCase {
   id: string;
@@ -24,8 +26,6 @@ export interface ResultService {
 
 const crown =
   'Manufacturer photo from Crown Aesthetics, makers of SkinPen®. Treated by another provider, not a Skin Analysis client.';
-const zo =
-  'Manufacturer photo from ZO® Skin Health (© 2016 Zein Obagi, MD). Not a Skin Analysis client.';
 
 export const resultServices: ResultService[] = [
   {
@@ -76,45 +76,6 @@ export const resultServices: ResultService[] = [
         timing: '4 sessions',
         source: 'manufacturer',
         credit: crown,
-      },
-    ],
-  },
-  {
-    id: 'peels',
-    label: 'Chemical Peels',
-    href: '/treatments/chemical-peels/',
-    cases: [
-      {
-        id: 'peel-sun-damage',
-        title: 'Sun damage + freckles',
-        description: 'Five months of medical-grade home care, plus an in-office ZO 3-Step Peel® once a month for three months.',
-        timing: '8 months',
-        source: 'manufacturer',
-        credit: zo,
-      },
-      {
-        id: 'peel-acne',
-        title: 'Acne + post-acne marks',
-        description: 'Three months of medical-grade home care, plus an in-office ZO 3-Step Peel® once a month for three months.',
-        timing: '6 months',
-        source: 'manufacturer',
-        credit: zo,
-      },
-      {
-        id: 'peel-melasma-1',
-        title: 'Melasma',
-        description: 'Six months of pigment-control home care, plus an in-office ZO 3-Step Peel® once a month for three months, then ongoing maintenance.',
-        timing: '8 months',
-        source: 'manufacturer',
-        credit: zo,
-      },
-      {
-        id: 'peel-melasma-2',
-        title: 'Melasma, side view',
-        description: 'Six months of pigment-control home care, plus an in-office ZO 3-Step Peel® once a month for three months, then ongoing maintenance.',
-        timing: '8 months',
-        source: 'manufacturer',
-        credit: zo,
       },
     ],
   },
