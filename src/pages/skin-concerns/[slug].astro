@@ -76,7 +76,10 @@ const treatments = d.treatments
       <h2 class="font-serif font-light text-[clamp(40px,5.2vw,76px)] leading-none m-0">
         Ready to talk through your options?
       </h2>
-      <Btn href="/contact/">Book a Consultation</Btn>
+      <Btn href="tel:+18082138383" size="lg">Call to Book · 808-213-8383</Btn>
+      <span class="text-sm text-ink-3">
+        Prefer to write? <a href={`/contact/?t=consultation&msg=${encodeURIComponent(`I'd like a free consultation about ${d.title.toLowerCase()}.`)}`} class="border-b border-taupe-line-2 no-underline text-charcoal hover:text-olivee">Send us a message</a> and we'll call you back.
+      </span>
     </div>
   </div>
 </BaseLayout>
