@@ -10,10 +10,10 @@ time: "60–75 min"
 downtime: "Little to none"
 resultsAppear: "Immediately"
 typicalPlan: "Every 4–6 weeks"
-priceFrom: "Priced at consult"
+priceFrom: "Starting at $175"
 pricing:
   - label: "Standalone treatment"
-    value: "Priced at consult"
+    value: "Starting at $175"
   - label: "Add-on treatment"
     value: "Priced at consult"
 concerns: ["dull-or-dehydrated-skin", "texture-scarring", "unwanted-hair"]

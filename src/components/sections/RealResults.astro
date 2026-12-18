@@ -1,25 +1,24 @@
 ---
-import ResultsFilter from '../islands/ResultsFilter';
+import ResultsSlider from '../islands/ResultsSlider';
 import { getImage } from 'astro:assets';
-import { getAssetImage } from '../../lib/images';
+import { resultServices } from '../../data/results';
 
-const results = await Promise.all([
-  { title: 'Acne scarring',        detail: 'SkinPen® series',                tags: ['Acne', 'Texture', 'Microneedling'], image: '/assets/treaments/skinpen-microneedling/skinpen-ba-acne.png' },
-  { title: 'Sun damage + freckles', detail: 'Peels + home care, 5 months',    tags: ['Pigmentation'],                    image: '/assets/treaments/chemical-peels/chemical-peel-ba-1.png' },
-  { title: "Crow's feet",           detail: 'Dysport®, 2 weeks After',         tags: ['Injectables'],                     image: '/assets/treaments/dysport/dysport-ba-1.png' },
-  { title: 'Melasma',               detail: 'Peels + home care, 8 months',     tags: ['Pigmentation'],                    image: '/assets/treaments/chemical-peels/chemical-peel-ba-2.png' },
-  { title: 'Acne + post-acne marks',detail: 'Peels + home care, 6 months',     tags: ['Acne', 'Pigmentation'],            image: '/assets/treaments/chemical-peels/chemical-peel-ba-3.png' },
-  { title: 'Neck lines',            detail: '4 SkinPen® sessions',             tags: ['Texture', 'Microneedling'],        image: '/assets/treaments/skinpen-microneedling/skinpen-ba-neck.png' },
-  { title: 'Forehead lines',        detail: 'Dysport®, 2 weeks After',         tags: ['Injectables'],                     image: '/assets/treaments/dysport/dysport-ba-2.png' },
-  { title: 'Dull, congested skin',  detail: 'DiamondGlow® series',             tags: ['DiamondGlow', 'Acne'] },
-].map(async (r) => ({
-  ...r,
-  image: r.image
-    ? (await getImage({ src: getAssetImage(r.image)!, format: 'webp', width: 600, height: 450 })).src
-    : undefined,
-})));
+const images = import.meta.glob<{ default: ImageMetadata }>('/src/assets/results/*.jpg', { eager: true });
+const load = async (file: string) => {
+  const meta = images[`/src/assets/results/${file}`]?.default;
+  if (!meta) throw new Error(`Missing results image: ${file}`);
+  const img = await getImage({ src: meta, format: 'webp', width: Math.min(meta.width, 900) });
+  return { src: img.src, width: Number(img.attributes.width ?? meta.width), height: Number(img.attributes.height ?? meta.height) };
+};
 
-const filters = ['All', 'Acne', 'Pigmentation', 'Texture', 'Microneedling', 'DiamondGlow', 'Injectables'];
+const services = await Promise.all(
+  resultServices.map(async (s) => ({
+    ...s,
+    cases: await Promise.all(
+      s.cases.map(async (c) => ({ ...c, before: await load(`${c.id}-before.jpg`), after: await load(`${c.id}-after.jpg`) })),
+    ),
+  })),
+);
 ---
 
 <section id="results" aria-labelledby="results-h" class="bg-sand">
@@ -32,9 +31,9 @@ const filters = ['All', 'Acne', 'Pigmentation', 'Texture', 'Microneedling', 'Dia
         </h2>
       </div>
     </div>
-    <ResultsFilter client:visible results={results} filters={filters} />
+    <ResultsSlider client:visible services={services} />
     <p class="text-[13px] leading-[1.6] text-ink-3 mt-10 m-0 max-w-[720px]">
-      Individual results vary. Outcomes depend on skin type, condition, number of treatments, and home care. Images are not a guarantee of results.
+      Individual results vary. Outcomes depend on skin type, condition, number of treatments, and home care. Images are not a guarantee of results. Photos marked as manufacturer photos are from the product makers, not our clients.
     </p>
   </div>
 </section>

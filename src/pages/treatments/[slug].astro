@@ -51,7 +51,9 @@ const schema = [
     provider: { '@id': `${siteUrl}/#org` },
     areaServed: { '@type': 'AdministrativeArea', name: 'Oʻahu, Hawaiʻi' },
     offers: d.pricing.map((p: { label: string; value: string }) => {
-      const numericPrice = parseFloat(p.value.replace(/[^0-9.]/g, ''));
+      // First dollar amount only, so "20 units ($300)" reads as 300, not 20300
+      const dollarMatch = p.value.match(/\$\s*([\d,]+(?:\.\d+)?)/);
+      const numericPrice = dollarMatch ? parseFloat(dollarMatch[1].replace(/,/g, '')) : NaN;
       const offer: Record<string, unknown> = {
         '@type': 'Offer',
         name: p.label,
@@ -148,7 +150,8 @@ const schema = [
                 {(s.salePrice || s.originalPrice) && (
                   <div class="flex items-baseline gap-2">
                     {s.salePrice && <span class="font-serif font-light text-[22px] leading-none text-charcoal">{s.salePrice}</span>}
-                    {s.originalPrice && <span class="text-[13px] text-ink-3 line-through">{s.originalPrice}</span>}
+                    {s.originalPrice && <span class="text-[13px] text-ink-3"><span class="sr-only">Regular price </span><s>{s.originalPrice}</s></span>}
+                    {s.priceNote && <span class="text-[13px] text-ink-2">{s.priceNote}</span>}
                   </div>
                 )}
               </div>
@@ -350,7 +353,7 @@ const schema = [
         <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true" class="shrink-0">
           <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
         </svg>
-        <span>Pricing questions? Call us —&nbsp;<a href="tel:+18082138383" class="no-underline hover:text-olivee transition-colors duration-200">808-213-8383</a> or <a href="tel:+18089791098" class="no-underline hover:text-olivee transition-colors duration-200">808-979-1098</a></span>
+        <span>Pricing questions? Call us —&nbsp;<a href="tel:+18082138383" class="no-underline hover:text-olivee transition-colors duration-200">808-213-8383</a></span>
       </div>
     </div>
     <figure class="m-0 flex flex-col gap-7 bg-sage text-[#F3F0E8] p-[clamp(32px,4vw,56px)] rounded-sm self-start">
@@ -440,12 +443,15 @@ const schema = [
       Ready when you are.
     </h2>
     <p class="text-lg leading-[1.6] text-ink-2 m-0 max-w-130">
-      Book {d.shortName} directly, or start with a complimentary consultation if you'd like to talk it through first.
+      Call to book {d.shortName}, or start with a free consultation if you'd like to talk it through first.
     </p>
     <div class="flex gap-3 flex-wrap justify-center">
-      <Btn href={`/contact/?t=${t.id}&msg=${encodeURIComponent(`I'd like to book ${d.title}.`)}`}>Book an Appointment</Btn>
-      <Btn href="/contact/" variant="outline">Free Consultation</Btn>
+      <Btn href="tel:+18082138383">Call to Book · 808-213-8383</Btn>
+      <Btn href="/contact/?t=consultation" variant="outline">Free Consultation</Btn>
     </div>
+    <span class="text-sm text-ink-3">
+      Prefer to write? <a href={`/contact/?t=${t.id}&msg=${encodeURIComponent(`I'd like to book ${d.title}.`)}`} class="border-b border-taupe-line-2 no-underline text-charcoal hover:text-olivee">Send us a message</a> and we'll call you back.
+    </span>
   </section>
 
   <style>

@@ -11,10 +11,10 @@ time: "20–30 min"
 downtime: "None"
 resultsAppear: "4–6 weeks with consistent use"
 typicalPlan: "2–3 times per week, or as a complement to in-office treatments"
-priceFrom: "Priced at consult"
+priceFrom: "Call for pricing"
 pricing:
   - label: "Single session"
-    value: "Priced at consult"
+    value: "Call for pricing"
   - label: "Series"
     value: "Ask about series pricing"
 concerns: ["fine-lines-wrinkles", "acne-congestion", "texture-scarring", "preventative-skin-health"]
@@ -53,5 +53,5 @@ providerNote:
   quote: "Red light is one of the most underrated tools in skincare. It works quietly — no peeling, no downtime — but consistent use adds up."
 heroImage: "/assets/treaments/red-light-therapy/red-light-therapy.jpg"
 secondaryImage: "/assets/treaments/red-light-therapy/red-light-therapy-secondary.jpg"
-featured: true
+featured: false
 ---

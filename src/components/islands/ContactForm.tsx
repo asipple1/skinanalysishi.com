@@ -196,7 +196,7 @@ export default function ContactForm({ treatments, preselect }: Props) {
           Mahalo, {first}.
         </h2>
         <p class="text-base leading-[1.65] text-ink-2 m-0">
-          We received your message and will reach out to you within one business day.
+          We received your message and will call you within one business day to talk through your goals.
         </p>
         <p class="text-[13px] text-ink-3 m-0">
           This form is not a secure messaging system. Please do not submit protected health information.
@@ -313,7 +313,7 @@ export default function ContactForm({ treatments, preselect }: Props) {
       </button>
 
       <p class="text-xs leading-normal text-ink-3 m-0 text-center">
-        This form is not a secure messaging system. Do not submit protected health information. We'll respond within one business day.
+        This form is not a secure messaging system. Do not submit protected health information. We'll call you within one business day.
       </p>
     </form>
   );

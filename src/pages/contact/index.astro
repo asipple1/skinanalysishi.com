@@ -13,10 +13,13 @@ const locations = await getCollection('locations');
 
 const preselect = Astro.url.searchParams.get('t') ?? undefined;
 
-const treatmentOptions = treatments.map((t) => ({ id: t.id, label: t.data.title }));
+const treatmentOptions = [
+  { id: 'consultation', label: 'Free Consultation' },
+  ...treatments.map((t) => ({ id: t.id, label: t.data.title })),
+];
 
 const steps = [
-  { num: '01', heading: 'We reach out', body: "We'll contact you within one business day by your preferred method to confirm your appointment time." },
+  { num: '01', heading: 'We reach out', body: "We'll call you within one business day to talk through your goals, answer your questions and find a time that works." },
   { num: '02', heading: 'Your consultation', body: 'We look at your skin, listen to your goals, and walk you through the options, with no pressure to book anything that day.' },
   { num: '03', heading: 'Your plan', body: "If you'd like to move forward, we'll put together a treatment plan with clear pricing and realistic expectations." },
 ];
@@ -54,11 +57,8 @@ const steps = [
           href="tel:+18082138383"
           class="font-serif text-[clamp(42px,5vw,64px)] font-light text-charcoal no-underline transition-colors duration-250 leading-none hover:text-olivee"
         >808-213-8383</a>
-        <a
-          href="tel:+18089791098"
-          class="font-serif text-[clamp(42px,5vw,64px)] font-light text-charcoal no-underline transition-colors duration-250 leading-none hover:text-olivee"
-        >808-979-1098</a>
-        <p class="text-[15px] text-ink-3 m-0">or fill out the form — we'll reach out within one business day.</p>
+        <p class="text-[15px] text-ink-3 m-0">Can't reach us? Try our backup line, <a href="tel:+18089791098" class="text-charcoal underline underline-offset-2 hover:text-olivee whitespace-nowrap">808-979-1098</a>.</p>
+        <p class="text-[15px] text-ink-3 m-0">Prefer to write? Fill out the form and we'll call you within one business day. Every new client starts with a conversation with one of our nurses.</p>
       </div>
 
       <div class="flex flex-col gap-5 border-t border-taupe-line pt-7">
@@ -68,6 +68,10 @@ const steps = [
         <p class="text-body-lg leading-[1.6] text-ink-2 m-0 max-w-130">
           You don't need to know which treatment you need. Start with a complimentary consultation — we'll look at your skin and talk through what makes sense.
         </p>
+        <a
+          href="/treatments/consultation/"
+          class="text-[15px] text-charcoal underline underline-offset-2 transition-colors duration-250 hover:text-olivee self-start"
+        >What happens at your free consultation <span aria-hidden="true">→</span></a>
         <a
           href="mailto:skinanalysishi@gmail.com"
           class="text-[15px] text-ink-3 no-underline transition-colors duration-250 hover:text-olivee self-start"
@@ -134,7 +138,7 @@ const steps = [
               <dt class="text-ink-3">Appointments</dt>
               <dd class="m-0">{l.data.appointments}</dd>
               <dt class="text-ink-3">Hours</dt>
-              <dd class="m-0">Mon–Sat, 8:30 am – 6:00 pm<br />Closed Sunday</dd>
+              <dd class="m-0">Mon–Sat, 8:30 am – 6:00 pm, by appointment<br />Sunday reserved for families (closed Sunday)</dd>
               <dt class="text-ink-3">Phone</dt>
               <dd class="m-0">
                 <a href={`tel:${l.data.tel}`} class="loc-phone-link">{l.data.phone}</a>

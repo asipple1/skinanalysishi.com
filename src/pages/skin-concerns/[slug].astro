@@ -23,9 +23,10 @@ const treatments = d.treatments
 <BaseLayout
   title={d.seoTitle}
   description={d.metaDescription}
+  currentNav="Skin Concerns"
 >
   <div class="max-w-site mx-auto px-gutter py-section-sm">
-    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Skin Concerns' }, { label: d.title }]} class="mb-6" />
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Skin Concerns', href: '/skin-concerns/' }, { label: d.title }]} class="mb-6" />
     <div class="flex flex-col gap-6 max-w-190 mb-[clamp(56px,7vw,96px)]">
       <span class="text-xs tracking-[0.22em] uppercase text-sage">Skin Concern</span>
       <h1 class="font-serif font-light text-h1-lg leading-[0.98] tracking-tight m-0">{d.title}</h1>
@@ -75,7 +76,10 @@ const treatments = d.treatments
       <h2 class="font-serif font-light text-[clamp(40px,5.2vw,76px)] leading-none m-0">
         Ready to talk through your options?
       </h2>
-      <Btn href="/contact/">Book a Consultation</Btn>
+      <Btn href="tel:+18082138383" size="lg">Call to Book · 808-213-8383</Btn>
+      <span class="text-sm text-ink-3">
+        Prefer to write? <a href={`/contact/?t=consultation&msg=${encodeURIComponent(`I'd like a free consultation about ${d.title.toLowerCase()}.`)}`} class="border-b border-taupe-line-2 no-underline text-charcoal hover:text-olivee">Send us a message</a> and we'll call you back.
+      </span>
     </div>
   </div>
 </BaseLayout>

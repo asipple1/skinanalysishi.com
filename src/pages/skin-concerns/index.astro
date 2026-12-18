@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Btn from '../../components/Btn.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { getAssetImage, consultationHero } from '../../lib/images';
+
+const allTreatments = await getCollection('treatments');
+const concerns = (await getCollection('concerns')).sort((a, b) => a.data.order - b.data.order);
+
+const siteUrl = 'https://www.skinanalysishi.com';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Skin concerns we treat',
+  url: `${siteUrl}/skin-concerns/`,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: concerns.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.data.title,
+      url: `${siteUrl}/skin-concerns/${c.id}/`,
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title="Skin concerns we treat on Oʻahu | Skin Analysis, Ewa Beach"
+  description="Acne, pigmentation, melasma, fine lines, texture and more. See how our nurse-led team in Ewa Beach, Oʻahu treats each skin concern, and which treatments help."
+  currentNav="Skin Concerns"
+  schema={schema}
+>
+  <div class="max-w-site mx-auto px-gutter pt-[clamp(40px,6vw,80px)] pb-section-sm">
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Skin Concerns' }]} class="mb-6" />
+    <div class="flex flex-col gap-5 max-w-190 mb-[clamp(48px,6vw,88px)]">
+      <h1 class="font-serif font-light text-h1-lg leading-[0.98] tracking-tight m-0">
+        What would you like to <em class="text-olivee">work on?</em>
+      </h1>
+      <p class="text-body-lg leading-[1.6] text-ink-2 m-0">
+        You don't need to know the name of a treatment. Start with what you're noticing, and we'll build a plan around your skin.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-[clamp(24px,2.6vw,40px)] gap-y-[clamp(48px,5vw,72px)]">
+      {concerns.map((c) => {
+        const treatments = c.data.treatments
+          .map((slug) => allTreatments.find((t) => t.id === slug))
+          .filter((t) => t !== undefined);
+        return (
+          <article data-reveal class="flex flex-col gap-4">
+            <a href={`/skin-concerns/${c.id}/`} aria-label={c.data.title} class="block aspect-4/3 overflow-hidden no-underline img-zoom bg-sand">
+              <div class="zoom-inner w-full h-full">
+                <Picture
+                  src={getAssetImage(c.data.image) ?? consultationHero}
+                  alt=""
+                  class="w-full h-full object-cover"
+                  pictureAttributes={{ class: 'block w-full h-full' }}
+                  loading="lazy"
+                  width={640}
+                  height={480}
+                  formats={['avif', 'webp']}
+                />
+              </div>
+            </a>
+            <h2 class="font-serif font-normal text-[clamp(26px,2.2vw,32px)] leading-[1.1] m-0">
+              <a href={`/skin-concerns/${c.id}/`} class="text-charcoal no-underline transition-colors duration-250 hover:text-olivee">
+                {c.data.title}
+              </a>
+            </h2>
+            <p class="text-[15px] leading-[1.6] text-ink-2 m-0">{c.data.intro}</p>
+            {treatments.length > 0 && (
+              <div class="flex flex-col gap-2">
+                <span class="text-xs tracking-[0.14em] uppercase text-ink-3">Treatments that may help</span>
+                <ul class="list-none m-0 p-0 flex flex-wrap gap-2">
+                  {treatments.map((t) => (
+                    <li>
+                      <a
+                        href={`/treatments/${t.id}/`}
+                        class="inline-block border border-taupe-line-2 px-3 py-1.5 text-[13px] text-charcoal no-underline transition-colors duration-250 hover:border-charcoal"
+                      >
+                        {t.data.shortName}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <a
+              href={`/skin-concerns/${c.id}/`}
+              class="text-[15px] font-medium flex gap-2 items-center self-start border-b border-charcoal pb-[3px] no-underline text-charcoal transition-[color,border-color] duration-[250ms] hover:text-olivee hover:border-olivee"
+            >
+              Learn about {c.data.title.toLowerCase()} <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="mt-[clamp(72px,9vw,120px)] text-center flex flex-col items-center gap-6">
+      <h2 class="font-serif font-light text-[clamp(36px,4.6vw,64px)] leading-none m-0 text-balance">
+        Not sure which one fits?
+      </h2>
+      <p class="text-body-lg leading-[1.6] text-ink-2 m-0 max-w-[560px] text-pretty">
+        Most skin has more than one thing going on. A free consultation is where we sort that out together.
+      </p>
+      <Btn href="tel:+18082138383" size="lg">Call to Book · 808-213-8383</Btn>
+      <span class="text-sm text-ink-3">
+        Prefer to write? <a href="/contact/?t=consultation" class="border-b border-taupe-line-2 no-underline text-charcoal hover:text-olivee">Send us a message</a> and we'll call you back.
+      </span>
+    </div>
+  </div>
+</BaseLayout>

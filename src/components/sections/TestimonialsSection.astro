@@ -1,13 +1,33 @@
 ---
 import Testimonials from '../islands/Testimonials';
 import { getCollection } from 'astro:content';
+import { googleRating, googleReviewCount, googleReviewsUrl } from '../../data/google-reviews';
 
-const testimonialEntries = await getCollection('testimonials');
+
+const testimonialEntries = (await getCollection('testimonials')).filter(
+  (t) => !(import.meta.env.PROD && t.data.placeholder),
+);
+
+const monthLabel = (ym?: string) => {
+  if (!ym) return undefined;
+  const [y, m] = ym.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, 1)).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+};
 ---
 
 <section aria-labelledby="voices-h">
   <Testimonials
     client:visible
-    testimonials={testimonialEntries.map((t) => ({ text: t.data.text, name: t.data.name, detail: t.data.detail }))}
+    googleRating={googleRating}
+    googleReviewCount={googleReviewCount}
+    googleReviewsUrl={googleReviewsUrl}
+    testimonials={testimonialEntries.map((t) => ({
+      text: t.data.text,
+      name: t.data.name,
+      detail: t.data.detail,
+      rating: t.data.rating,
+      date: monthLabel(t.data.date),
+      photo: t.data.photo,
+    }))}
   />
 </section>
