@@ -26,15 +26,28 @@ const treatments = (await getCollection('treatments'))
       </a>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[clamp(28px,3vw,40px)]">
-      {treatments.map((t) => (
-        <article data-reveal class="flex flex-col gap-[22px]">
+    <!-- Phones: swipeable carousel (scroll-snap). sm and up: grid. -->
+    <div
+      class="treat-track flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-[clamp(28px,3vw,40px)] overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none -mx-[var(--gutter)] px-[var(--gutter)] scroll-px-[var(--gutter)] sm:mx-0 sm:px-0 pb-1"
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Featured treatments"
+      tabindex="0"
+    >
+      {treatments.map((t, i) => (
+        <article
+          data-reveal
+          class="treat-card flex flex-col gap-[22px] shrink-0 basis-[82%] sm:basis-auto snap-start"
+          aria-roledescription="slide"
+          aria-label={`${i + 1} of ${treatments.length}`}
+        >
           <a href={`/treatments/${t.id}/`} aria-label={`Explore ${t.data.title}`} class="block aspect-[4/5] overflow-hidden no-underline img-zoom">
             <div class="zoom-inner w-full h-full">
               <Picture
                 src={getAssetImage(t.data.heroImage) ?? consultationHero}
                 alt={t.data.title}
                 class="w-full h-full object-cover"
+                pictureAttributes={{ class: 'block w-full h-full' }}
                 loading="lazy"
                 width={600}
                 height={750}
@@ -58,5 +71,100 @@ const treatments = (await getCollection('treatments'))
       ))}
     </div>
 
+    <div class="treat-dots flex sm:hidden justify-center gap-2.5 mt-7" aria-hidden="true">
+      {treatments.map((_, i) => (
+        <button
+          type="button"
+          tabindex="-1"
+          data-i={i}
+          class={`treat-dot w-2 h-2 rounded-full border-0 p-0 cursor-pointer transition-colors duration-200 ${i === 0 ? 'bg-charcoal' : 'bg-taupe-line-2'}`}
+        ></button>
+      ))}
+    </div>
+
   </div>
 </section>
+
+<style>
+  .treat-track {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .treat-track::-webkit-scrollbar {
+    display: none;
+  }
+  @media (max-width: 639px) {
+    .treat-track { cursor: grab; }
+    .treat-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+    .treat-track.is-dragging a { pointer-events: none; }
+  }
+</style>
+
+<script>
+  const track = document.querySelector<HTMLElement>('.treat-track');
+  const dots = [...document.querySelectorAll<HTMLButtonElement>('.treat-dot')];
+  if (track && dots.length) {
+    const cards = [...track.querySelectorAll<HTMLElement>('.treat-card')];
+    const setActive = (n: number) =>
+      dots.forEach((d, i) => {
+        d.classList.toggle('bg-charcoal', i === n);
+        d.classList.toggle('bg-taupe-line-2', i !== n);
+      });
+    let raf = 0;
+    track.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          const left = track.getBoundingClientRect().left;
+          let best = 0;
+          let dist = Infinity;
+          cards.forEach((c, i) => {
+            const d = Math.abs(c.getBoundingClientRect().left - left - parseFloat(getComputedStyle(track).paddingLeft));
+            if (d < dist) { dist = d; best = i; }
+          });
+          setActive(best);
+        });
+      },
+      { passive: true },
+    );
+    // Mouse drag-to-scroll (touch already swipes natively). Only while it's a carousel.
+    const pad = () => parseFloat(getComputedStyle(track).paddingLeft);
+    let down = false, moved = false, startX = 0, startLeft = 0;
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      if (getComputedStyle(track).overflowX !== 'auto') return;
+      down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add('is-dragging'); }
+      if (moved) track.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false;
+      if (!moved) return;
+      // Snap to the nearest card, then restore normal snapping.
+      const left = track.getBoundingClientRect().left + pad();
+      const nearest = cards.reduce((b, c) =>
+        Math.abs(c.getBoundingClientRect().left - left) < Math.abs(b.getBoundingClientRect().left - left) ? c : b);
+      track.scrollBy({ left: nearest.getBoundingClientRect().left - left, behavior: 'smooth' });
+      setTimeout(() => track.classList.remove('is-dragging'), 350);
+      // Swallow the click that follows a drag so it doesn't open a card.
+      const swallow = (ev: Event) => { ev.preventDefault(); ev.stopPropagation(); };
+      track.addEventListener('click', swallow, { capture: true, once: true });
+      setTimeout(() => { track.removeEventListener('click', swallow, { capture: true }); moved = false; }, 0);
+    });
+
+    dots.forEach((d) =>
+      d.addEventListener('click', () => {
+        const c = cards[Number(d.dataset.i)];
+        const pad = parseFloat(getComputedStyle(track).paddingLeft);
+        track.scrollBy({ left: c.getBoundingClientRect().left - track.getBoundingClientRect().left - pad, behavior: 'smooth' });
+      }),
+    );
+  }
+</script>
