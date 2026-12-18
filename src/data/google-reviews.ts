@@ -1,4 +1,4 @@
-// Google Business Profile summary, shown in the homepage hero and reviews section.
+// Google Business Profile summary, shown in the homepage reviews section.
 // Update these when you refresh the reviews in testimonials.json.
 export const googleRating = 5.0;
 export const googleReviewCount = 89;

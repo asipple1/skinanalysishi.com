@@ -39,7 +39,7 @@ The owners, Sarah and Allison, made these choices on purpose (Dec 2026). Treat t
 ### Reviews and photos
 
 - **Homepage reviews are a manual snapshot** of the 10 newest Google reviews in `src/data/testimonials.json`, refreshed monthly when asked. **Don't suggest automating this** with the Google API or a widget. The owners decided monthly by hand is right.
-- The rating and count (e.g. 5.0 · 89) live in `src/data/google-reviews.ts` and show in the hero and the reviews section. Update them with each refresh.
+- The rating and count (e.g. 5.0 · 89) live in `src/data/google-reviews.ts` and show in the reviews section. Update them with each refresh.
 - **Review rules:** first name and last initial only. Trim, but never reword (mark trims with …). Leave out named skin conditions (melasma, acne, rosacea, etc.) and anything that reads like a guaranteed result. Keep "Individual results vary."
 - **Homepage before/after slider** (`src/data/results.ts`, images split into `src/assets/results/<id>-before.jpg` / `-after.jpg`): every product maker's photo (currently SkinPen® from Crown Aesthetics) is shown with a visible "Manufacturer photo … Not a Skin Analysis client" label, by the owners' choice (Dec 2026). Keep that label on any manufacturer photo, and take case details from the text printed on the original photo. Only the Dysport photos are Skin Analysis clients. **No ZO® photos or ZO peel references:** the only peel offered is the SkinMedica® Vitalize Peel. Add a Chemical Peels tab only with Vitalize Peel photos (the practice's own, with consent, or SkinMedica's, labeled).
 - **Before/after photos:** signed media consent is on file for every client photo on the site (confirmed Dec 2026). Don't flag consent for existing photos. For any **new** client photo, confirm consent before adding it.
@@ -50,7 +50,7 @@ The owners, Sarah and Allison, made these choices on purpose (Dec 2026). Treat t
 
 ### Layout (settled)
 
-- **Homepage, 8 sections in this order:** hero (with the Google rating line) → concern picker → "Your skin doesn't need a trend. It needs a plan." → "Treatments we trust" (4 featured: Dysport, DiamondGlow Facial, Dermaplaning, SkinPen) → results → Meet Sarah + Allison → reviews → closing call + location section.
+- **Homepage, 8 sections in this order:** hero (no Google rating line, by the owners' choice) → concern picker → Meet Sarah + Allison → "Your skin doesn't need a trend. It needs a plan." → "Treatments we trust" (4 featured: Dysport, DiamondGlow Facial, Dermaplaning, SkinPen) → results (before/after slider) → reviews → closing call + location section.
 - **Desktop menu:** Skin Concerns, Treatments, About, Shop, Contact, plus "Call to Book". Journal is in the footer and phone menu only.
 - `/skin-concerns/` is the concerns index page. The menu, footer and breadcrumbs link there, not to `/#concerns`.
 
